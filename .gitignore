@@ -1,0 +1,28 @@
+# Local/editor metadata
+.DS_Store
+.workbuddy/
+.vscode/
+.idea/
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+
+# Build outputs
+*.o
+*.dSYM/
+
+# Locally built probes and generated artifacts; keep the payload source files
+/payloads/*
+!/payloads/*.c
+!/payloads/*.h
+!/payloads/*.s
+!/payloads/*.plist
+*.closure
+*.dylib
+*.log
+*.bak
+
+# Device-specific data and local configuration (never commit)
+/tools/lib/cache_paths.json
+*.ips

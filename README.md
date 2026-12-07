@@ -53,6 +53,7 @@ CVE-2020-3840 is the only one of these that has been exercised on the developmen
 ```text
 .
 ├── README.md                       # Project overview and status
+├── LICENSE                         # GPL-3.0 license for this repository
 ├── docs/                           # Research and format notes
 │   ├── research-notes.md           # Closure / launchd boot-chain notes
 │   ├── toolchain-notes.md          # Cross-compile and signing toolchain notes
@@ -103,6 +104,12 @@ Device-backed operations require a separately configured, already jailbroken tes
 ## Contributions
 
 Contributions that improve reproducibility, documentation, parser correctness, or safe offline tests are welcome. Please distinguish measured results from hypotheses, include the exact device/build used for measurements, and do not submit personal device dumps, credentials, or generated firmware/cache files.
+
+## License
+
+The original content of this repository is licensed under the **GNU General Public License v3.0** (GPL-3.0). See [LICENSE](LICENSE) for the full text.
+
+The third-party file under `work/Spice/` is a partial exception: it is reproduced from the [Spice](https://github.com/benms/spice) project by Jake Blair under the **MIT License**, with the full text at `work/Spice/LICENSE`. MIT-licensed code may be included in a GPL-3.0 project provided its copyright notice and license text are preserved, which is why it is attributed separately here. It is included solely as a reference implementation for the racoon research and remains under its original terms.
 
 ## Disclaimer
 
