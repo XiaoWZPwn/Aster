@@ -1,0 +1,13 @@
+--- !tapi-tbd
+tbd-version: 4
+targets: [ arm64-ios ]
+install-name: '/usr/lib/libSystem.B.dylib'
+current-version: 1311
+compatibility-version: 1
+exports:
+  - targets: [ arm64-ios ]
+    symbols: [ dyld_stub_binder, open, close, read, write, pread, pwrite, fsync,
+               mmap, munmap, sleep, atoi, exit, strlen, strncmp, memcmp, malloc, free,
+               task_for_pid, mach_task_self, mach_vm_read_overwrite, mach_vm_write,
+               mach_error_string, getpid, printf, sprintf, snprintf, puts, putchar ]
+...

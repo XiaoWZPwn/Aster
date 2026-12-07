@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Configure these per environment instead of relying on a developer's local key paths.
+host="${IOS12_SSH_HOST:-root@127.0.0.1}"
+port="${IOS12_SSH_PORT:-2222}"
+args=(-o BatchMode=yes -o StrictHostKeyChecking=accept-new -p "$port")
+
+if [[ -n "${IOS12_SSH_KEY:-}" ]]; then
+    args+=(-i "$IOS12_SSH_KEY")
+fi
+
+exec ssh "${args[@]}" "$host" "$@"
