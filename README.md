@@ -2,7 +2,7 @@
 
 > **Work in progress — not a usable jailbreak.** Aster is an experimental research project investigating an untethered jailbreak approach for selected iOS 12 devices. It is incomplete, has no public release, and must not be treated as an installer or a working jailbreak.
 
-Aster explores whether dyld launch-closure behavior on iOS 12 can be used as part of an untethered boot chain. This repository publishes the project's **research notes** together with a **curated subset of the tooling**: closure parsing/building prototypes, the Mach-O and dyld-cache libraries they depend on, a few arm64 diagnostic payload sources, and one reference file from the public Spice project. Device captures, generated binaries, third-party source trees, and local SSH configuration are intentionally excluded. None of these pieces form a complete, reliable, or safely installable jailbreak.
+Aster explores whether dyld launch-closure behavior on iOS 12 can be used as part of an untethered boot chain. This repository publishes the project's **research notes** together with a **curated subset of the tooling**: closure parsing/building prototypes, the Mach-O and dyld-cache libraries they depend on, a few arm64 diagnostic payload sources, and a small reference pair from the public Spice project. Device captures, generated binaries, third-party source trees, and local SSH configuration are intentionally excluded. None of these pieces form a complete, reliable, or safely installable jailbreak.
 
 ## Project status
 
@@ -66,6 +66,7 @@ CVE-2020-3840 is the only one of these that has been exercised on the developmen
 │   ├── parse_closure.py            # Closure inspection CLI
 │   ├── selftest_closure.py         # Per-item rebuild comparison
 │   ├── build_payload.sh            # arm64 payload build + deploy helper
+│   ├── exectest.sh                 # Optional execution-policy test helper
 │   ├── idev                        # SSH wrapper (env-var configuration)
 │   ├── lib/                        # macho / closure / dsc / dyldinfo / fixups /
 │   │                               # closurebuild / cache_sym modules
@@ -75,12 +76,15 @@ CVE-2020-3840 is the only one of these that has been exercised on the developmen
 │   ├── f12readmem.c                # Memory read probe
 │   ├── f12gadget.c                 # Gadget byte-pattern scanner
 │   ├── f12si.c                     # Child crash-status probe
+│   ├── f12diag.c                   # Minimal Mach diagnostic probe
+│   ├── f12regions.c                # VM-region enumeration probe
+│   ├── probe.s                     # Minimal syscall-only arm64 probe
 │   └── stage1.c                    # Minimal injected dylib prototype
-└── work/                           # Upstream reference material
-    └── Spice/src/untether/racoon_www.m   # Spice's racoon trigger reference
+├── work/                           # Small upstream reference excerpt
+│   └── Spice/src/untether/         # racoon_www reference source and header
 ```
 
-The published tooling is a curated subset kept small on purpose: source files only, with compiled binaries, device-specific cache indexes, third-party source trees, and local SSH configuration left out. The scripts assume the tools are run from the repository root and, where noted, expect a separately configured test device.
+The published tooling is a curated subset kept small on purpose: source files only, with compiled binaries, device-specific cache indexes, third-party source trees, and local SSH configuration left out. The two files under `work/Spice/src/untether/` are retained as a MIT-licensed reference excerpt; they are not a standalone build target and require the rest of Spice's headers and project files. The scripts assume the tools are run from the repository root and, where noted, expect a separately configured test device.
 
 ## Development environment
 

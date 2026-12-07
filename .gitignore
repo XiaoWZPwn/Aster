@@ -26,3 +26,15 @@ __pycache__/
 # Device-specific data and local configuration (never commit)
 /tools/lib/cache_paths.json
 *.ips
+
+# Keep only the small, explicitly curated Spice reference excerpt under work/
+/work/*
+!/work/Spice/
+/work/Spice/*
+!/work/Spice/LICENSE
+!/work/Spice/src/
+/work/Spice/src/*
+!/work/Spice/src/untether/
+/work/Spice/src/untether/*
+!/work/Spice/src/untether/racoon_www.h
+!/work/Spice/src/untether/racoon_www.m

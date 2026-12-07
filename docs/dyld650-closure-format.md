@@ -189,8 +189,7 @@ Evidence: `simple_getenv("TMPDIR")` (default `/private/var/tmp/`) → `strlcat("
 → `strrchr(path,'/')+1` to get the filename → byte-by-byte lowercase `%02x` → `strlcat("-")` + `strlcat(".closure")`,
 with `stat64` + `mkdir(0700)` along the way.
 
-**This path is the entry point for Fugu14-style untether on iOS 12**: the file lives on the data volume and can be staged in advance;
-as long as the cached closure fails validation (e.g. swap the main executable so cdhash/UUID changes), dyld will switch to reading this file.
+This is a dyld closure-file fallback path, not a completed Fugu14-style untether. The cache trie is checked first; only after a cache entry is rejected does dyld try the file. The file must still pass identity and boot-session checks, so staging a file alone does not provide a persistent boot chain.
 
 ## 8. Measured sample (analyticsd)
 

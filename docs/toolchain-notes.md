@@ -1,6 +1,6 @@
 # iOS 12.5.8 Closure Toolchain Notes
 
-Built from scratch for the iPhone 6 (N61AP) / iOS 12.5.8 (16H88) / Chimera target, referencing Fugu14's ClosurePwn.
+Built from scratch for the iPhone 6 (N61AP) / iOS 12.5.8 (16H88) / Chimera research target, with Fugu14's ClosurePwn used as historical reference. This document describes prototypes and measured behavior, not a supported jailbreak workflow.
 
 ## Files
 
@@ -34,13 +34,13 @@ python3 tools/build_closure.py \
 - 1439 images; libSystem=0, libobjc=3, CoreFoundation=37, Foundation=47
 - dyld is `650.3.4`, containing Closure.cpp / ClosureBuilder / ClosureWriter
 - Symbol `__ZN5dyld318entryVectorForDyldE` exists (LibDyldEntry is resolvable)
-- dyld has no `$HOME/Library/Caches/com.apple.dyld/*.closure` path template → **only in-cache closures are honored**
+- dyld has a closure-file fallback path, but it checks the shared-cache trie first; file closures also carry identity and boot-session validation. This fallback is not a completed untether mechanism.
 
 ## Incomplete / to be verified
 
-1. **The closure segment content is not a bare TLV like Fugu14's**: the data at `0x41de8000` is a 16-byte record `{u32,u32,u64}`, indicating that 650's serialization differs from 852's (or that an index table precedes that segment). It must be calibrated against a real 650 closure.
-2. The target offset of `MainEntry` and the cache offset of `LibDyldEntry` have not yet been filled with real values.
-3. Cache injection has not been attempted (it would modify a 1.2 GB system cache; the modified region must be backed up first).
+1. Target-specific `MainEntry` and `LibDyldEntry` values still need validation for injected binaries.
+2. `InitBefores` ordering for a different main binary is currently approximated unless a matching reference closure is available.
+3. Shared-cache placement, code-signature behavior, and an actual boot-time injection have not been completed. Any cache modification would require a verified backup and rollback plan.
 
 ---
 
